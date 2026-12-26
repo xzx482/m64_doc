@@ -1,4 +1,24 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, MarkdownLocaleOptions } from 'vitepress'
+import { whitespaceMarkdown, whitespaceTransformer } from './plugins/whitespace'
+
+
+
+export const zhMarkdown: MarkdownLocaleOptions = {
+  container: {
+    tipLabel: '提示',
+    infoLabel: '信息',
+    warningLabel: '警告',
+    dangerLabel: '危险',
+    detailsLabel: '详细信息',
+    noteLabel: '注意',
+    importantLabel: '重要',
+    cautionLabel: '小心'
+  },
+  codeCopyButton: {
+    tooltipText: '复制代码',
+    copiedText: '已复制'
+  }
+}
 
 export default defineConfig({
   title: "汇编资料",
@@ -20,6 +40,7 @@ export default defineConfig({
           { text: '概述', link: '/guide' },
           { text: '特征目录', link: '/features' },
           { text: '大纲', link: '/outline' },
+          { text: '空白字符', link: '/whitespace-demo' },
         ]
       },
       {
@@ -72,7 +93,73 @@ export default defineConfig({
         ]
       },
     ],
-    outline: { level: [2, 3] },
+    
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/xzx482/m64_doc' }
+    ],
+  
+    editLink: {
+      pattern: 'https://github.com/xzx482/m64_doc/edit/main/docs/:path',
+      text: '在 GitHub 上编辑此页面'
+    },
+
+    docFooter: {
+      prev: '上一页',
+      next: '下一页'
+    },
+
+    outline: {
+      label: '页面导航',
+      level: [2, 3],
+    },
+
+    lastUpdated: {
+      text: '最后更新于'
+    },
+
+    notFound: {
+      title: '页面未找到',
+      quote:
+        '但如果你不改变方向，并且继续寻找，你可能最终会到达你所前往的地方。',
+      linkLabel: '前往首页',
+      linkText: '带我回首页'
+    },
+
+    langMenuLabel: '多语言',
+    returnToTopLabel: '回到顶部',
+    sidebarMenuLabel: '菜单',
+    darkModeSwitchLabel: '主题',
+    lightModeSwitchTitle: '切换到浅色模式',
+    darkModeSwitchTitle: '切换到深色模式',
+    skipToContentLabel: '跳转到内容',
+
     search: { provider: 'local' },
-  }
+  },
+  locales: {
+    root: { label: '简体中文', lang: 'zh-Hans', dir: 'ltr', markdown: zhMarkdown },
+  },
+  head: [
+    // 首帧前应用偏好，避免标记先显示后隐藏的闪烁（同深色模式做法）
+    [
+      'script',
+      { id: 'check-ws' },
+      `;(() => { try { if (localStorage.getItem('vp-ws-visible') === '0') document.documentElement.classList.add('vp-ws-off') } catch {} })()`,
+    ],
+  ],
+  vue: {
+    template: {
+      compilerOptions: {
+        // 让 Vue 把 <code> 视同 <pre> 保留内部空白，
+        // 否则行内代码里「仅含一个空格/Tab 的文本节点」会被 condense 删除
+        isPreTag: (tag: string) => tag === 'pre' || tag === 'code',
+      },
+    },
+  },
+  markdown: {
+    lineNumbers: true,
+    codeTransformers: [whitespaceTransformer()],
+    config(md) {
+      whitespaceMarkdown(md)
+    }
+  },
 })

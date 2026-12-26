@@ -1,4 +1,64 @@
+@font-face {
+  font-family: 'DejaVu Sans Mono';
+  font-weight: normal;
+  src: url('/font/DejaVuSansMono.woff2') format('woff2'), url('/font/DejaVuSansMono.ttf') format('truetype');
+  font-display: swap;
+}
+
 :root {
-  --vp-font-family-base: "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
-  --vp-font-family-mono: "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+  --vp-font-family-base: "DejaVu Sans Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Cascadia Mono", "Consolas", monospace;
+  --vp-font-family-mono: "DejaVu Sans Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Cascadia Mono", "Consolas", monospace;
+}
+
+
+
+
+
+
+/* =========================================
+   1. 桌面端导航栏 (Desktop Navbar)
+   ========================================= */
+
+/* 
+  将社交链接、额外菜单和汉堡菜单推到最右侧。
+  这样你的自定义按钮（默认 order: 0）就会自动排在 Appearance 之后、Social Links 之前。
+*/
+.VPNavBar .social-links,
+.VPNavBar .extra,
+.VPNavBar .hamburger {
+  order: 1;
+}
+
+/* 
+  自定义按钮与左侧 Appearance 图标的间距微调
+  （VitePress 默认图标间距约为 12px~16px，可根据视觉效果自行修改）
+*/
+.VPNavBar .vp-ws-nav {
+  margin-left: 12px;
+}
+
+
+/* =========================================
+   2. 移动端菜单屏 (Mobile Nav Screen)
+   ========================================= */
+
+/* 
+  移动端容器默认是块级垂直堆叠的，必须显式改为 Flex 布局才能使用 order 属性。
+*/
+.VPNavScreen .container {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* 将社交链接推到最下方 */
+.VPNavScreen .social-links {
+  order: 1;
+}
+
+/* 
+  补齐视觉间距：VitePress 原版 CSS 中 Appearance 和 SocialLinks 之间有 1rem 的 margin。
+  因为我们在中间插入了自定义按钮，需要手动给这个按钮加上顶部边距，防止它和外观切换贴在一起。
+*/
+.VPNavScreen .vp-ws-screen {
+  margin-top: 1rem;
 }
