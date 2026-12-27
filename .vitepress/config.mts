@@ -87,6 +87,7 @@ export default defineConfig({
         text: '附录',
         items: [
           { text: '汇编基础', link: '/appendix/asm' },
+          { text: '指令说明', link: '/appendix/instructions' },
           { text: '表 格式字符', link: '/appendix/format' },
           { text: '表 数据类型', link: '/appendix/types' },
           { text: '判题技巧', link: '/appendix/judge' },

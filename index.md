@@ -14,9 +14,4 @@ hero:
       text: 特征目录
       link: /features
 
-features:
-  - title: 简单版
-    details: 可直接照抄的作答模板
-  - title: 解释
-    details: 含 方法、步骤
 ---
