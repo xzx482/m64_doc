@@ -71,20 +71,18 @@ call printf
 | s(x+2), c2x, 2-x | `2` | `0.0` | `2.0` | `nd2 dq 2.0` | `jb` | `jbe` | `fld nd2`<br>`fsub x` | `fld x`<br>`fmul nd2`<br>`fcos` | `fld x`<br>`fadd nd2`<br>`fsin` |
 | s3x, c(3+x), round(x) | `4` | `1.0` | `2.6` | `nd3 dq 3.0` | `jb` | `jb` | `fld x`<br>`frndint` | `fld nd3`<br>`fadd x`<br>`fcos` | `fld nd3`<br>`fmul x`<br>`fsin` |
 
-### 解释
+### 描述版
 
-- `nc1`、`nc2` 是比较用的两个边界，`nd...` 是公式里的常数。
-- `comisd` 判区间：`x<=a` 用 `jbe`，`x<a` 用 `jb`。模板先判第一段，再判第二段，剩下的落到第三段。
-- 记号：`s(...)` = sin，`c(...)` = cos，`s2x`/`c2x`/`c4x`/`s3x` 表示 `sin(2x)`/`cos(2x)`/`cos(4x)`/`sin(3x)`，`2s(3x)` = 2*sin(3x)。
-- 特殊式子：
+①：结果的小数位数，填 2 或 4。
 
-  | 题目要求 | 写法 |
-  | --- | --- |
-  | `round(x)` | `fld x` + `frndint` |
-  | `2^x-1` | `fld x` + `f2xm1` |
-  | `3*2^x` | `fld x` + `fld nd3` + `fscale` |
-  | `3*log2(x)` | `fld nd3` + `fld x` + `fyl2x` |
-  | `5*log2(x+1)` | `fld nd5` + `fld x` + `fadd nd1` + `fyl2x` |
-  | `lg(x)` | `fld1` + `fld x` + `fyl2x` + `fld1` + `fld nd10` + `fyl2x` + `fdiv` |
+②、③：第一段、第二段的上界；模板先用 `nc1` 判断第一段，再用 `nc2` 判断第二段。
 
-- 公式常数按值命名（如 `nd1` = 1.0、`nd10` = 10.0）；比较边界用 `nc1`/`nc2`，公式常数用 `nd...`。
+④：公式里用到的 `nd...` 常数。
+
+⑤、⑥：第一段、第二段的跳转指令；`x<=边界` 用 `jbe`，`x<边界` 用 `jb`。比较和跳转见附录 [比较和条件跳转](/appendix/instructions#比较和条件跳转)。
+
+⑦、⑧、⑨：第三段、第二段、第一段的计算；按题目公式写，指令见附录 [x87浮点运算指令说明](/appendix/instructions#x87浮点运算指令说明)。
+
+### 注
+
+表中 `s(...)` = sin，`c(...)` = cos，`s2x`/`c2x`/`c4x`/`s3x` 表示 `sin(2x)`/`cos(2x)`/`cos(4x)`/`sin(3x)`，`2s(3x)` = 2*sin(3x)，`lg(x)` = log10(x)。

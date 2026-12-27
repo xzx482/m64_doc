@@ -52,9 +52,12 @@ call printf
 | sx / (2+cx) - x**2 | `4` | `fld x`<br>`fsin`<br>`fld c2f`<br>`fld x`<br>`fcos`<br>`fadd`<br>`fdiv`<br>`fsqrt`<br>`fld x`<br>`fld x`<br>`fmul`<br>`fsub` |
 | sx / (2-cx) | `2` | `fld x`<br>`fsin`<br>`fld c2f`<br>`fld x`<br>`fcos`<br>`fsub`<br>`fdiv`<br>`fsqrt` |
 
-### 解释
+### 描述版
 
-- 记号：`sx` = sin x，`cx` = cos x，`a(...)` = 绝对值 `fabs`，`x**2` = x*x。表中表达式对应题面的根号式，具体根号范围以计算代码中 `fsqrt` 的位置为准。
-- x87 从左往右压栈：`fld A` 后跟运算指令，最后的 `fdiv`/`fsqrt`/`fadd`/`fsub` 合并。`fsub`/`fdiv` 的方向是“先压的被减/被除”。
-- 常用指令：`fld`、`fsin`、`fcos`、`fabs`、`fsqrt`、`fadd`、`fsub`、`fmul`、`fdiv`。常数统一用 `c2f dq 2.0`、`c3f dq 3.0`。
-- `x`、`r` 用 `dq`。
+①：结果保留的小数位数，填 4 或 2。
+
+②：按题面的根号/三角函数式写 x87 代码；结果留在栈顶，模板统一 `fstp r`。指令见附录 [x87浮点运算指令说明](/appendix/instructions#x87浮点运算指令说明)。
+
+### 注
+
+表中 `sx` = sin x，`cx` = cos x，`a(...)` = 绝对值，`x**2` = x*x；表达式对应题面的根号式，根号范围看 ② 中 `fsqrt` 的位置。

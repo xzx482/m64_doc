@@ -30,27 +30,34 @@ jl led
 cmp s,10
 je led
 
-①
-②
+cmp s,'①'
+jl lst
+cmp s,'②'
+jg lst
+③
 jmp lst
 
 led:
-③
+④
 
 <尾>
 ```
 
 ### 简单版
 
-| 区分点 | ① | ② | ③ |
-| --- | --- | --- | --- |
-| 大写字母的个数 | `cmp s,'A'`<br>`jl lst`<br>`cmp s,'Z'`<br>`jg lst` | `inc n` | `lea rcx,fo`<br>`mov rdx,n`<br>`call printf` |
-| 数字 | `cmp s,'0'`<br>`jl lst`<br>`cmp s,'9'`<br>`jg lst` | `lea rcx,fi`<br>`mov rdx,s`<br>`call printf` | 无 |
+| 区分点 | ① | ② | ③ | ④ |
+| --- | --- | --- | --- | --- |
+| 大写字母的个数 | `A` | `Z` | `inc n` | `lea rcx,fo`<br>`mov rdx,n`<br>`call printf` |
+| 数字 | `0` | `9` | `lea rcx,fi`<br>`mov rdx,s`<br>`call printf` | 无 |
 
-### 解释
+### 描述版
 
-- 逐字符读 `%c`；`scanf` 返回不是 1、读到 0、读到换行 10 都结束。
-- 计数型：命中后 `inc n`，循环结束统一输出 `n`。
-- 输出型：命中后直接用 `%c` 打印，结束时不再输出。
-- `fi` 既是输入格式，也是输出字符的格式；计数型还要 `fo db '%d',10,0`。
-- 只判断 `'A'..'Z'` 或 `'0'..'9'`，其余字符跳过。
+①、②：范围的上下界字符，直接填进模板的引号里。
+
+③：命中后的处理；计数题 `inc n`，输出题打印该字符。
+
+④：计数题在循环结束后输出 `n`；输出题没有收尾。
+
+### 注
+
+`fi` 既是输入格式，也是输出字符的格式；输出题不用 `fo` 和 `n`，模板里保留它们不影响运行。

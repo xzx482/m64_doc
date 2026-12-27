@@ -62,9 +62,14 @@ call printf
 | (x-y)*z/(x+z) | `(%g-%g)*%g/(%g+%g)=%.1f` | `movsd xmm0,x`<br>`subsd xmm0,y`<br>`mulsd xmm0,z`<br>`movsd xmm1,x`<br>`addsd xmm1,z`<br>`divsd xmm0,xmm1` | `y` | `z` | `x` | `z` |
 | (x/y-z)*(x-y) | `(%g/%g-%g)*(%g-%g)=%g` | `movsd xmm0,x`<br>`divsd xmm0,y`<br>`subsd xmm0,z`<br>`movsd xmm1,x`<br>`subsd xmm1,y`<br>`mulsd xmm0,xmm1` | `y` | `z` | `x` | `y` |
 
-### 解释
+### 描述版
 
-- 实数变量用 `dq`，`%lf` 读，输出格式见附录 `表 格式字符`；`%g` 不显示多余的 0，`%.1f`/`%.2f` 固定小数位。
-- 用 SSE 指令：`movsd`、`addsd`、`subsd`、`mulsd`、`divsd`；除数放 `xmm1`。平方 `a2` 表示 `a*a`，可用 `movsd xmm1,a` + `mulsd xmm1,a`，或直接 `mulsd xmm0,xmm0`。
-- `sub rsp,38h`：输出是 5 个或 6 个值；5 个值时多传的最后一个 `n` 不会影响运行，所以模板固定传 `n`。
-- 题面写 a、b、c 或 u、v、w 时，按位置对应模板的 x、y、z；表中已经换成了 x、y、z。
+①：按题目示例写格式串；数字换成 `%g`，固定小数时把结果换成 `%.1f`/`%.2f`。格式字符见附录 [表 格式字符](/appendix/format)。
+
+②：按表达式写 SSE 计算，结果留在 `xmm0`，模板最后统一 `movsd n,xmm0`；指令见附录 [SSE浮点运算指令说明](/appendix/instructions#sse浮点运算指令说明)。
+
+③-⑥：对应 ① 中第 2 到第 5 个输出占位符，填实际出现的 `x`/`y`/`z`/`n`；第 1 个固定 `x`，模板最后还会固定传一个 `n`。
+
+### 注
+
+题面写 a、b、c 或 u、v、w 时，按位置对应模板的 x、y、z；表中已经换成了 x、y、z。
