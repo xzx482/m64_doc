@@ -11,7 +11,11 @@
 }
 
 
-
+/* 表格不换行 */
+.vp-doc th,
+.vp-doc td {
+  white-space: nowrap;
+}
 
 
 
