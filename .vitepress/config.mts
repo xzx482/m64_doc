@@ -63,7 +63,7 @@ export default defineConfig({
         text: '三、汇编编程题',
         items: [
           { text: '常见片段', link: '/asm/common' },
-          { text: '22 简单输入输出', link: '/asm/io' },
+          { text: '22 简单输入输出', link: '/asm/22-io' },
           { text: '23 整数运算', link: '/asm/23-integer' },
           { text: '24 实数运算', link: '/asm/24-real' },
           { text: '25 根号三角除', link: '/asm/25-sqrt' },
