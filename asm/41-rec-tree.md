@@ -61,11 +61,3 @@ call fun
 | --- | --- |
 | 完全 后序 | `mov rcx,rbx`<br>`lea rdx,[rsi*2+1]`<br>`mov r8,rdi`<br>`call fun`<br><br>`mov rcx,rbx`<br>`lea rdx,[rsi*2+2]`<br>`mov r8,rdi`<br>`call fun`<br><br>`lea rcx,fo`<br>`movzx rdx,byte ptr [rbx+rsi]`<br>`call printf` |
 | 先序 | `movzx rdx,byte ptr [rbx+rsi]`<br>`cmp rdx,'^'`<br>`je skip`<br>`lea rcx,fo`<br>`call printf`<br>`skip:`<br><br>`mov rcx,rbx`<br>`lea rdx,[rsi*2+1]`<br>`mov r8,rdi`<br>`call fun`<br><br>`mov rcx,rbx`<br>`lea rdx,[rsi*2+2]`<br>`mov r8,rdi`<br>`call fun` |
-
-### 描述版
-
-① 是遍历顺序：先序为“当前、左、右”，后序为“左、右、当前”。
-
-函数参数是 `rcx=串首址`、`rdx=当前下标`、`r8=长度`；左子下标是 `2*i+1`，右子是 `2*i+2`；下标到长度就返回。
-
-`^` 表示空结点，先序打印前要跳过；完全二叉树没有 `^`，后序不用判断。

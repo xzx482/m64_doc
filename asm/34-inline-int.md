@@ -30,12 +30,7 @@ mov t,eax
 
 ### 描述版
 
-模板已经放了 `mov eax,x` 和 `mov t,eax`，① 只写中间的计算。
-
-- `x*y`：`imul eax,y`
-- 除法/取余先 `cdq`，再 `idiv y`；商在 `eax`，余数在 `edx`
-- 取余后要先用 `mov eax,edx` 把余数移到 `eax`
-- `2*z` 连写两次 `add eax,z`；前面是减号就连写两次 `sub eax,z`
+①：按题目的表达式写计算，结果放入 `t`。指令见附录 [整数运算指令说明](/appendix/instructions#整数运算指令说明)。
 
 ### 注
 

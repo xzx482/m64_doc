@@ -15,7 +15,7 @@ Infmt byte '%I64d %I64d',0
 Outfmt byte '%I64d',0
 
 .code
-① proc
+Sum① proc
 mov rsi,rdx
 xor r9d,r9d
 mov ebx,②
@@ -34,7 +34,7 @@ jmp lst
 led:
 mov rax,r9
 ret
-① endp
+Sum① endp
 
 main proc
 ...
@@ -44,17 +44,17 @@ main proc
 
 | 区分点 | ① | ② | ③ |
 | --- | --- | --- | --- |
-| D4R0 | SumD4R0 | 4 | 0 |
-| D4R1 | SumD4R1 | 4 | 1 |
-| D4R2 | SumD4R2 | 4 | 2 |
-| D4R3 | SumD4R3 | 4 | 3 |
-| Multiple5 | SumMultiple5 | 5 | 0 |
-| Multiple7 | SumMultiple7 | 7 | 0 |
+| D4R0 | D4R0 | 4 | 0 |
+| D4R1 | D4R1 | 4 | 1 |
+| D4R2 | D4R2 | 4 | 2 |
+| D4R3 | D4R3 | 4 | 3 |
+| Multiple5 | Multiple5 | 5 | 0 |
+| Multiple7 | Multiple7 | 7 | 0 |
 
 ### 描述版
 
-调用时 `rcx=numa`、`rdx=numb`；模板把终点存到 `rsi`，`r9` 累加。
+①：与区分点相同
 
-① 是子程序名；② 是除数；③ 是要求的余数，整除填 0。
+②：除数
 
-用 `idiv rbx` 求余，`rdx` 与 ③ 比较。区间是 `numa<=x<numb`，所以到 `numb` 就停，用 `jge led`。
+③：余数

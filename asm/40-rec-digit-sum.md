@@ -41,11 +41,3 @@ main proc
 | --- | --- |
 | 各位值为偶数 | `test rdx,1`<br>`jnz skip`<br>`add r9,rdx` |
 | 能被3整除 | `mov r11,rdx`<br>`mov rax,rdx`<br>`mov rdx,0`<br>`mov r10,3`<br>`div r10`<br>`test rdx,rdx`<br>`jnz skip`<br>`add r9,r11` |
-
-### 描述版
-
-题目文字写递归，这里用循环更短。
-
-每次 `div r8` 取个位，`rdx` 是个位、`rcx` 是商；① 判断这一位要不要加入 `r9`。
-
-7816 里 `div` 会覆盖 `rdx`，所以先把个位存到 `r11`。

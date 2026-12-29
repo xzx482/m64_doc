@@ -33,10 +33,12 @@ mov rcx,rax
 call fun
 
 ②
+call printf
 jmp done
 
 last:
 ③
+call printf
 
 done:
 add rsp,28h
@@ -53,13 +55,13 @@ main proc
 
 | 区分点 | ① | ② | ③ |
 | --- | --- | --- | --- |
-| 十六 | 16 | `lea r8,b`<br>`movzx rdx,byte ptr [r8+rsi]`<br>`lea rcx,fmt2`<br>`call printf` | `lea r8,b`<br>`movzx rdx,byte ptr [r8+rbx]`<br>`lea rcx,fmt2`<br>`call printf` |
-| 五 | 5 | `lea rcx,fmt`<br>`mov rdx,rsi`<br>`call printf` | `lea rcx,fmt`<br>`mov rdx,rbx`<br>`call printf` |
+| 十六 | 16 | `lea r8,b`<br>`movzx rdx,byte ptr [r8+rsi]`<br>`lea rcx,fmt2` | `lea r8,b`<br>`movzx rdx,byte ptr [r8+rbx]`<br>`lea rcx,fmt2` |
+| 五 | 5 | `lea rcx,fmt`<br>`mov rdx,rsi` | `lea rcx,fmt`<br>`mov rdx,rbx` |
 
 ### 描述版
 
-① 是进制。② 是递归返回后输出当前位；③ 是只剩一位时输出最高位。
+①：几进制
 
-先递归再打印，所以结果是正序。`cmp rbx,①; jb last` 是只剩一位；`div rcx` 把余数放到 `rdx`。
+②：递归返回后输出当前位
 
-五进制直接用 `fmt` 打印数字；十六进制查 `b` 表，再用 `fmt2` 打印字符。
+③：只剩一位时输出最高位
