@@ -5,7 +5,7 @@ layout: home
 hero:
   name: "汇编资料"
   text: "解题方法与模板"
-  tagline: 243 题 / 51 类
+  tagline: 255 题 / 56 类
   actions:
     - theme: brand
       text: 概述
