@@ -53,12 +53,12 @@
 - [23 整数运算](/asm/23-integer)（12）
 - [24 实数运算](/asm/24-real)（12）
 - [25 根号三角除](/asm/25-sqrt)（13）
-- [26 幂运算](/asm/power)（1）
+- [26 幂运算](/asm/26-power)（1）
 - [27 分段函数](/asm/26-piecewise)（12）
 - [28 几何图形计算](/asm/27-geometry)（7）
 - [29 一类字符计数](/asm/28-char-count)（2）
 - [30 运算后累加](/asm/29-accumulate)（1）
-- [31 阶乘](/asm/factorial)（1）
+- [31 阶乘](/asm/31-factorial)（1）
 - [32 一类字符输出或计数](/asm/30-char-output-count)（2）
 - [33 条件求和](/asm/31-conditional-sum)（2）
 - [34 简易后移加密](/asm/32-encrypt)（1）
@@ -66,12 +66,12 @@
 
 - [36 内嵌汇编-整数运算](/asm/34-inline-int)（5）
 - [37 内嵌汇编-数组填充](/asm/35-inline-array-fill)（3）
-- [38 内嵌汇编-字符串连接](/asm/inline-concat)（1）
-- [39 内嵌汇编-字符串复制或移位](/asm/inline-copy)（3）
+- [38 内嵌汇编-字符串连接](/asm/38-inline-concat)（1）
+- [39 内嵌汇编-字符串复制或移位](/asm/39-inline-copy)（3）
 - [40 子程序-区间条件求和](/asm/36-sub-range-sum)（6）
 - [41 子程序-字符串拷贝或连接](/asm/37-sub-string)（6）
 - [42 子程序-数组求和或平均](/asm/38-sub-array-avg)（4）
-- [43 子程序-判断水仙花数](/asm/sub-narcissus)（1）
+- [43 子程序-判断水仙花数](/asm/43-sub-narcissus)（1）
 - [44 递归-数位输出](/asm/39-rec-digits)（2）
 - [45 递归-数位和统计](/asm/40-rec-digit-sum)（2）
 - [46 递归-二叉树遍历](/asm/41-rec-tree)（2）
