@@ -1,6 +1,6 @@
 # 汇编 · 子程序-字符串拷贝或连接
 
-## 37 子程序-字符串拷贝或连接
+## 41 子程序-字符串拷贝或连接
 
 **特征**：`编一串{拷贝/连接}子程序...`
 
@@ -49,6 +49,7 @@ main proc
 | 拷贝 字母 | cpy | — | `cmp al,'A'`<br>`jb chk1`<br>`cmp al,'Z'`<br>`jbe copy`<br>`chk1:`<br>`cmp al,'a'`<br>`jb skip`<br>`cmp al,'z'`<br>`jbe copy`<br>`jmp skip` |
 | 拷贝 字母和数字 | cpy | — | `cmp al,'A'`<br>`jb chk1`<br>`cmp al,'Z'`<br>`jbe copy`<br>`chk1:`<br>`cmp al,'a'`<br>`jb chk2`<br>`cmp al,'z'`<br>`jbe copy`<br>`chk2:`<br>`cmp al,'0'`<br>`jb skip`<br>`cmp al,'9'`<br>`jbe copy`<br>`jmp skip` |
 | 连接 小写字母 | cat | `l0:`<br>`mov al,[rcx]`<br>`cmp al,0`<br>`je l1`<br>`inc rcx`<br>`jmp l0`<br>`l1:` | `cmp al,'a'`<br>`jb skip`<br>`cmp al,'z'`<br>`jbe copy`<br>`jmp skip` |
+| 连接 字母 | cat | `l0:`<br>`mov al,[rcx]`<br>`cmp al,0`<br>`je l1`<br>`inc rcx`<br>`jmp l0`<br>`l1:` | `cmp al,'A'`<br>`jb chk1`<br>`cmp al,'Z'`<br>`jbe copy`<br>`chk1:`<br>`cmp al,'a'`<br>`jb skip`<br>`cmp al,'z'`<br>`jbe copy`<br>`jmp skip` |
 
 ### 描述版
 
