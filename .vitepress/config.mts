@@ -1,5 +1,5 @@
 import { defineConfig, MarkdownLocaleOptions } from 'vitepress'
-import { whitespaceMarkdown, whitespaceTransformer } from './plugins/whitespace'
+import { whitespaceMarkdown, whitespaceTransformer } from './plugins/whitespace.ts'
 
 
 
@@ -155,6 +155,7 @@ export default defineConfig({
     root: { label: '简体中文', lang: 'zh-Hans', dir: 'ltr', markdown: zhMarkdown },
   },
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/f.svg' }],
     // 首帧前应用偏好，避免标记先显示后隐藏的闪烁（同深色模式做法）
     [
       'script',
