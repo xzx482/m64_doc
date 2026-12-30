@@ -1,6 +1,6 @@
 # 汇编 · 内嵌汇编-整数运算
 
-## 34 内嵌汇编-整数运算
+## 36 内嵌汇编-整数运算
 
 **特征**：`键盘输入整数x、y、z，然后输出...`
 
@@ -25,10 +25,10 @@ mov t,eax
 | --- | --- |
 | x%y+2*z | `cdq`<br>`idiv y`<br>`mov eax,edx`<br>`add eax,z`<br>`add eax,z` |
 | x%y-2*z | `cdq`<br>`idiv y`<br>`mov eax,edx`<br>`sub eax,z`<br>`sub eax,z` |
+| x%y-z | `cdq`<br>`idiv y`<br>`mov eax,edx`<br>`sub eax,z` |
 | x*y+z | `imul eax,y`<br>`add eax,z` |
 | x/y+2*z | `cdq`<br>`idiv y`<br>`add eax,z`<br>`add eax,z` |
 
 ### 描述版
 
 ①：按题目的表达式写计算，结果放入 `t`。指令见附录 [整数运算指令说明](/appendix/instructions#整数运算指令说明)。
-
