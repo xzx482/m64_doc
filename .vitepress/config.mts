@@ -28,10 +28,7 @@ export default defineConfig({
       { text: '概述', link: '/guide' },
       { text: '特征目录', link: '/features' },
       { text: '大纲', link: '/outline' },
-      { text: '选择题', link: '/choice/knowledge' },
-      { text: '填空题', link: '/fill/check' },
-      { text: '汇编', link: '/asm/common' },
-      { text: 'C/C++', link: '/c/char' },
+      { text: '邪修', link: '/cheat' },
     ],
     sidebar: [
       {
@@ -40,7 +37,7 @@ export default defineConfig({
           { text: '概述', link: '/guide' },
           { text: '特征目录', link: '/features' },
           { text: '大纲', link: '/outline' },
-          { text: '空白字符', link: '/whitespace-demo' },
+          { text: '邪修', link: '/cheat' },
         ]
       },
       {

@@ -17,6 +17,16 @@
   white-space: nowrap;
 }
 
+/* focus代码块 */
+.vp-doc [class*='language-'] .has-focused-lines .line:not(.has-focus) {
+  filter: none;
+  opacity: 0.3;
+}
+
+.vp-doc [class*='language-']:hover .has-focused-lines .line:not(.has-focus) {
+  opacity: 0.3;
+}
+
 
 
 /* =========================================

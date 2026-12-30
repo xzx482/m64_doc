@@ -11,6 +11,7 @@
 .data
 fi db '%c',0
 fo db '%d',10,0
+ff db '%I64d',0
 n dq 0
 s dq 0
 

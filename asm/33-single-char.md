@@ -12,6 +12,7 @@
 fi db '%c',0
 fo1 db "'",0
 fo2 db '中有%d个"%c"字符',10,0
+ff db '%I64d',0
 n dq 0
 s dq 0
 d dq 0
