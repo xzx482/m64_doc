@@ -30,16 +30,14 @@ lea rdx,x
 call scanf
 
 fld x
-fsin
-fst xs
-fabs
-fstp xsa
-
-fld x
-fcos
+fsincos
 fst xc
 fabs
 fstp xca
+
+fst xs
+fabs
+fstp xsa
 
 fld x
 fabs
