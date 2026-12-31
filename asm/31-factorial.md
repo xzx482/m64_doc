@@ -25,17 +25,12 @@ mov rcx,n
 mov rax,1
 
 lst:
-cmp rcx,1
-jle led
 imul rax,rcx
 dec rcx
-jmp lst
+jnz lst
 
-led:
-
-mov n,rax
 lea rcx,f
-mov rdx,n
+mov rdx,rax
 call printf
 
 <尾>

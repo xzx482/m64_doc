@@ -20,8 +20,6 @@ r dq 0
 main proc
 sub rsp,28h
 
-mov r,0
-
 lst:
 lea rcx,fi
 lea rdx,x

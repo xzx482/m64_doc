@@ -42,6 +42,7 @@ jmp lst
 
 iel:
 ①
+inc n
 jmp lst
 
 led:
@@ -57,9 +58,11 @@ call printf
 
 | 区分点 | ① |
 | --- | --- |
-| 小写字母的个数 | `cmp s,'a'`<br>`jl lst`<br>`cmp s,'z'`<br>`jg lst`<br>`inc n` |
-| 字符串长度 | `inc n` |
+| 小写字母的个数 | `cmp s,'a'`<br>`jl lst`<br>`cmp s,'z'`<br>`jg lst |
+| 字符串长度 | - |
 
 ### 描述版
 
-①：字符串长度直接 `inc n`；小写字母先判断 `'a'` 到 `'z'`，再 `inc n`。
+比简单版复杂，建议直接看简单版。
+
+①：计数的条件，字符可按无符号整数比较，小写字母需要跳过小于a或大于z的字符。具体条件见附录 [比较和条件跳转](/appendix/instructions#比较和条件跳转)。
