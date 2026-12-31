@@ -26,8 +26,6 @@ call scanf
 
 cmp rax,1
 jne led
-cmp s,0
-jl led
 cmp s,10
 je led
 

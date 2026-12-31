@@ -10,7 +10,6 @@
 <头>
 .data
 f db '%c',0
-n dq 0
 s dq 0
 
 .code
@@ -29,18 +28,17 @@ jl led
 cmp s,10
 je led
 
-mov rax,s
-sub rax,'a'
-add rax,3
-cmp rax,26
-jl ied
-sub rax,26
-
-ied:
-add rax,'a'
-mov s,rax
-lea rcx,f
 mov rdx,s
+sub rdx,'a'
+add rdx,3
+
+cmp rdx,26
+jl ied
+sub rdx,26
+ied:
+
+add rdx,'a'
+lea rcx,f
 call printf
 
 jmp lst

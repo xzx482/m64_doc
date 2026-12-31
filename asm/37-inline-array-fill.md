@@ -15,13 +15,7 @@ lea edi,①
 mov ecx,n
 imul ecx,2
 ②
-
-lst:
-mov [edi],al
-③
-add edi,④
-dec ecx
-jnz lst
+rep stos③
 /*】*/
 }
 ...
@@ -29,12 +23,12 @@ jnz lst
 
 ### 简单版
 
-| 区分点 | ① | ② | ③ | ④ |
-| --- | --- | --- | --- | --- |
-| 词语 | s | `lea esi,a`<br>`mov al,[esi]`<br>`mov bl,[esi+1]`<br>`mov ah,[esi+2]`<br>`mov bh,[esi+3]` | `mov [edi+1],bl`<br>`mov [edi+2],ah`<br>`mov [edi+3],bh` | 4 |
-| 汉字 | s | `lea esi,a`<br>`mov al,[esi]`<br>`mov bl,[esi+1]` | `mov [edi+1],bl` | 2 |
-| 字符c | a | `mov al,c` | — | 1 |
+| 区分点 | ① | ② | ③ |
+| --- | --- | --- | --- |
+| 词语 | s | `lea esi,a`<br>`mov eax,[esi]` | d |
+| 汉字 | s | `lea esi,a`<br>`mov ax,[esi]` | w |
+| 字符c | a | `mov al,c` | b |
 
 ### 注
 
-数组已用 `{0}` 清零，填充后剩下的 0 就是结束符，不必再写 `mov [edi],0`。
+`rep`指令说明见 [汇编指令说明-字符串操作指令说明](/appendix/instructions#字符串操作指令说明)。

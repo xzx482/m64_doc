@@ -9,9 +9,10 @@
 ```asm
 <头>
 .data
-fi db '%c',0
-fo1 db "'",0
-fo2 db '中有%d个"%c"字符',10,0
+fi db '%c ',0 ;引号里有空格
+fo1 db '%c',0
+fo2 db "'",0
+fo3 db '''中有%d个"%c"字符',10,0
 ff db '%I64d',0
 n dq 0
 s dq 0
@@ -25,11 +26,7 @@ lea rcx,fi
 lea rdx,d
 call scanf
 
-lea rcx,fi
-lea rdx,s
-call scanf
-
-lea rcx,fo1
+lea rcx,fo2
 call printf
 
 lst:
@@ -44,7 +41,7 @@ jl led
 cmp s,10
 je led
 
-lea rcx,fi
+lea rcx,fo1
 mov rdx,s
 call printf
 
@@ -54,13 +51,9 @@ jne lst
 inc n
 
 jmp lst
-
 led:
 
-lea rcx,fo1
-call printf
-
-lea rcx,fo2
+lea rcx,fo3
 mov rdx,n
 mov r8,d
 call printf
