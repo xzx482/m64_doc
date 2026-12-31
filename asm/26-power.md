@@ -25,15 +25,13 @@ lea r8,x
 call scanf
 
 fld x
-fst st(1)
 frndint
-fxch st(1)
+fld x
 fsub st(0),st(1)
 f2xm1
 fld1
 faddp st(1),st(0)
 fscale
-fstp st(1)
 fmul a
 fstp r
 
@@ -48,4 +46,4 @@ call printf
 
 ### 注
 
-`2**x` 拆成整数部分和小数部分：先复制一份 x，用 `frndint` 取整数部分；`f2xm1` 只能算 `2^小数-1`，小数在 (-1,1)，所以先 `fld1`、`faddp` 补 1，再用 `fscale` 乘回整数部分的 2 次幂。最后的 `fstp st(1)` 弹出多余的一层。
+`2**x` 拆成整数和小数部分：`frndint` 取整数，再 `fld x` 减它得到小数；`f2xm1` 只能算 `2^小数-1`（小数在 (-1,1)），用 `fld1`、`faddp` 补 1，`fscale` 再乘回 2 的整数次幂。最后栈里剩下的整数部分在程序退出时不用清理。

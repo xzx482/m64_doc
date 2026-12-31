@@ -27,6 +27,9 @@ lea r8,y
 lea r9,z
 call scanf
 
+mov eax,x
+mov ebx,x
+
 ②
 
 lea rcx,fo
@@ -48,24 +51,24 @@ call printf
 
 | 区分点 | ① | ② | ③ | ④ | ⑤ | ⑥ |
 | --- | --- | --- | --- | --- | --- | --- |
-| (x%y+z)*(x+y) | `(%d%%%d+%d)*(%d+%d)` | `mov eax,x`<br>`cdq`<br>`div y`<br>`mov eax,edx`<br>`add eax,z`<br>`mov ebx,x`<br>`add ebx,y`<br>`mul ebx`<br>`mov n,eax` | `y` | `z` | `x` | `y` |
-| (x*y+z)/(x+y) | `(%d*%d+%d)/(%d+%d)` | `mov eax,x`<br>`imul eax,y`<br>`add eax,z`<br>`mov ebx,x`<br>`add ebx,y`<br>`cdq`<br>`idiv ebx`<br>`mov n,eax` | `y` | `z` | `x` | `y` |
-| (x*y-z)%(x-y) | `(%d*%d-%d)%%(%d-%d)` | `mov eax,x`<br>`imul eax,y`<br>`sub eax,z`<br>`mov ebx,x`<br>`sub ebx,y`<br>`cdq`<br>`idiv ebx`<br>`mov n,edx` | `y` | `z` | `x` | `y` |
-| (x+y)%z*(x-y) | `(%d+%d)%%%d*(%d-%d)` | `mov eax,x`<br>`add eax,y`<br>`mov ecx,z`<br>`cdq`<br>`div ecx`<br>`mov eax,edx`<br>`mov ebx,x`<br>`sub ebx,y`<br>`mul ebx`<br>`mov n,eax` | `y` | `z` | `x` | `y` |
-| (x+y)*(x-y)/z | `(%d+%d)*(%d-%d)/%d` | `mov eax,x`<br>`add eax,y`<br>`mov ebx,x`<br>`sub ebx,y`<br>`mul ebx`<br>`mov ecx,z`<br>`cdq`<br>`div ecx`<br>`mov n,eax` | `y` | `x` | `y` | `z` |
-| (x+y)*z%(x-y) | `(%d+%d)*%d%%(%d-%d)` | `mov eax,x`<br>`add eax,y`<br>`mov ebx,z`<br>`imul ebx`<br>`mov ecx,x`<br>`sub ecx,y`<br>`cdq`<br>`idiv ecx`<br>`mov n,edx` | `y` | `z` | `x` | `y` |
-| (x+y)/z*(x-y) | `(%d+%d)/%d*(%d-%d)` | `mov eax,x`<br>`add eax,y`<br>`cdq`<br>`div z`<br>`mov ebx,x`<br>`sub ebx,y`<br>`mul ebx`<br>`mov n,eax` | `y` | `z` | `x` | `y` |
-| (x+z)%(x-y)*z | `(%d+%d)%%(%d-%d)*%d` | `mov eax,x`<br>`add eax,z`<br>`mov ebx,x`<br>`sub ebx,y`<br>`cdq`<br>`div ebx`<br>`mov eax,edx`<br>`mov ebx,z`<br>`imul ebx`<br>`mov n,eax` | `z` | `x` | `y` | `z` |
-| (x-y)*(x+y)%z | `(%d-%d)*(%d+%d)%%%d` | `mov eax,x`<br>`sub eax,y`<br>`mov ebx,x`<br>`add ebx,y`<br>`imul ebx`<br>`mov ecx,z`<br>`cdq`<br>`idiv ecx`<br>`mov n,edx` | `y` | `x` | `y` | `z` |
-| (x-y)*(x+y)/z | `(%d-%d)*(%d+%d)/%d` | `mov eax,x`<br>`sub eax,y`<br>`mov ebx,x`<br>`add ebx,y`<br>`imul ebx`<br>`mov ecx,z`<br>`cdq`<br>`idiv ecx`<br>`mov n,eax` | `y` | `x` | `y` | `z` |
-| (x-y)*x/(x-z) | `(%d-%d)*%d/(%d-%d)` | `mov eax,x`<br>`sub eax,y`<br>`mov ebx,x`<br>`mul ebx`<br>`mov ecx,x`<br>`sub ecx,z`<br>`cdq`<br>`div ecx`<br>`mov n,eax` | `y` | `x` | `x` | `z` |
-| (x/y+z)*(x+y) | `(%d/%d+%d)*(%d+%d)` | `mov eax,x`<br>`cdq`<br>`div y`<br>`add eax,z`<br>`mov ebx,x`<br>`add ebx,y`<br>`mul ebx`<br>`mov n,eax` | `y` | `z` | `x` | `y` |
+| (x%y+z)*(x+y) | `(%d%%%d+%d)*(%d+%d)` | `cdq`<br>`idiv y`<br>`add edx,z`<br>`add ebx,y`<br>`imul edx,ebx`<br>`mov n,edx` | `y` | `z` | `x` | `y` |
+| (x*y+z)/(x+y) | `(%d*%d+%d)/(%d+%d)` | `imul eax,y`<br>`add eax,z`<br>`add ebx,y`<br>`cdq`<br>`idiv ebx`<br>`mov n,eax` | `y` | `z` | `x` | `y` |
+| (x*y-z)%(x-y) | `(%d*%d-%d)%%(%d-%d)` | `imul eax,y`<br>`sub eax,z`<br>`sub ebx,y`<br>`cdq`<br>`idiv ebx`<br>`mov n,edx` | `y` | `z` | `x` | `y` |
+| (x+y)%z*(x-y) | `(%d+%d)%%%d*(%d-%d)` | `add eax,y`<br>`cdq`<br>`idiv z`<br>`sub ebx,y`<br>`imul edx,ebx`<br>`mov n,edx` | `y` | `z` | `x` | `y` |
+| (x+y)*(x-y)/z | `(%d+%d)*(%d-%d)/%d` | `add eax,y`<br>`sub ebx,y`<br>`imul eax,ebx`<br>`cdq`<br>`idiv z`<br>`mov n,eax` | `y` | `x` | `y` | `z` |
+| (x+y)*z%(x-y) | `(%d+%d)*%d%%(%d-%d)` | `add eax,y`<br>`imul eax,z`<br>`sub ebx,y`<br>`cdq`<br>`idiv ebx`<br>`mov n,edx` | `y` | `z` | `x` | `y` |
+| (x+y)/z*(x-y) | `(%d+%d)/%d*(%d-%d)` | `add eax,y`<br>`cdq`<br>`idiv z`<br>`sub ebx,y`<br>`imul eax,ebx`<br>`mov n,eax` | `y` | `z` | `x` | `y` |
+| (x+z)%(x-y)*z | `(%d+%d)%%(%d-%d)*%d` | `add eax,z`<br>`sub ebx,y`<br>`cdq`<br>`idiv ebx`<br>`imul edx,z`<br>`mov n,edx` | `z` | `x` | `y` | `z` |
+| (x-y)*(x+y)%z | `(%d-%d)*(%d+%d)%%%d` | `sub eax,y`<br>`add ebx,y`<br>`imul eax,ebx`<br>`cdq`<br>`idiv z`<br>`mov n,edx` | `y` | `x` | `y` | `z` |
+| (x-y)*(x+y)/z | `(%d-%d)*(%d+%d)/%d` | `sub eax,y`<br>`add ebx,y`<br>`imul eax,ebx`<br>`cdq`<br>`idiv z`<br>`mov n,eax` | `y` | `x` | `y` | `z` |
+| (x-y)*x/(x-z) | `(%d-%d)*%d/(%d-%d)` | `sub eax,y`<br>`imul eax,x`<br>`sub ebx,z`<br>`cdq`<br>`idiv ebx`<br>`mov n,eax` | `y` | `x` | `x` | `z` |
+| (x/y+z)*(x+y) | `(%d/%d+%d)*(%d+%d)` | `cdq`<br>`idiv y`<br>`add eax,z`<br>`add ebx,y`<br>`imul eax,ebx`<br>`mov n,eax` | `y` | `z` | `x` | `y` |
 
 ### 描述版
 
 ①：等式左边写成格式串。数字换成 `%d`，题目里的 `%` 要写成 `%%`。末尾的 `=%d` 已固定在模板。
 
-②：按题目的表达式写计算，结果放入 `n`。指令见附录 [整数运算指令说明](/appendix/instructions#整数运算指令说明)。
+②：按题目的表达式继续计算，结果放入 `n`。指令见附录 [整数运算指令说明](/appendix/instructions#整数运算指令说明)。
 
 ③-⑥：对应 ① 中第 2 到第 5 个 `%d`，填 `x`/`y`/`z`，重复就重复写。
 
