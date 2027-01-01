@@ -1,7 +1,7 @@
 # 汇编 · 常见片段
 
 
-**`<头>`**
+`<头>`
 
 ```asm
 includelib legacy_stdio_definitions.lib
@@ -11,7 +11,7 @@ printf proto
 scanf proto
 ```
 
-**`<尾>`**
+`<尾>`
 
 ```asm
 mov ecx,0

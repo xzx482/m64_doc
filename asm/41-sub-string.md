@@ -25,7 +25,7 @@ cmp al,0
 je led
 mov ah,al
 ②
-sub ah,③
+sub ah,'③'
 cmp ah,④
 j⑤ copy
 jmp skip
@@ -51,12 +51,12 @@ main proc
 
 | 区分点 | ① | ② | ③ | ④ | ⑤ |
 | --- | --- | --- | --- | --- | --- |
-| 拷贝 非数字字符 | cpy | — | `'0'` | `9` | `a` |
-| 拷贝 非字母 | cpy | `or ah,32` | `'a'` | `25` | `a` |
-| 拷贝 字母 | cpy | `or ah,32` | `'a'` | `25` | `be` |
-| 拷贝 字母和数字 | cpy | `sub ah,'0'`<br>`cmp ah,9`<br>`jbe copy`<br>`mov ah,al`<br>`or ah,32` | `'a'` | `25` | `be` |
-| 连接 小写字母 | cat | — | `'a'` | `25` | `be` |
-| 连接 字母 | cat | `or ah,32` | `'a'` | `25` | `be` |
+| 拷贝 非数字字符 | cpy | — | `0` | `9` | `a` |
+| 拷贝 非字母 | cpy | `or ah,32` | `a` | `25` | `a` |
+| 拷贝 字母 | cpy | `or ah,32` | `a` | `25` | `be` |
+| 拷贝 字母和数字 | cpy | `sub ah,'0'`<br>`cmp ah,9`<br>`jbe copy`<br>`mov ah,al`<br>`or ah,32` | `a` | `25` | `be` |
+| 连接 小写字母 | cat | — | `a` | `25` | `be` |
+| 连接 字母 | cat | `or ah,32` | `a` | `25` | `be` |
 
 ### 描述版
 

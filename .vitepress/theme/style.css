@@ -6,8 +6,10 @@
 }
 
 :root {
-  --vp-font-family-base: "DejaVu Sans Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Cascadia Mono", "Consolas", monospace;
-  --vp-font-family-mono: "DejaVu Sans Mono", "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Cascadia Mono", "Consolas", monospace;
+  --font-stack-mono: "DejaVu Sans Mono", "Sarasa Mono SC", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif;
+
+  --vp-font-family-base: var(--font-stack-mono);
+  --vp-font-family-mono: var(--font-stack-mono);
 }
 
 
