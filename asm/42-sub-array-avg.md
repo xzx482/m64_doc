@@ -15,8 +15,8 @@ Outfmt byte '①平均为%I64d'',0
 
 .code
 SumN②Shu proc
-xor rax,rax
-xor r8,r8
+mov rax,0
+mov r8,0
 lst:
 dec rdx
 jl led

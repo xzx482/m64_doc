@@ -20,7 +20,7 @@ sub rsp,20h
 
 mov rsi,rcx
 mov al,[rbx+rsi]
-test al,al
+cmp al,0
 jz ed
 cmp al,'^'
 je ed

@@ -17,7 +17,7 @@ Outfmt byte '%I64d',0
 .code
 Sum① proc
 mov rsi,rdx
-xor r9d,r9d
+mov r9,0
 mov ebx,②
 lst:
 cmp rcx,rsi

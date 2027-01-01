@@ -19,21 +19,21 @@ mov r8,10
 mov r10,②
 l:
 cmp rcx,0
-je done
+je ed
 mov rax,rcx
-xor edx,edx
+cdq
 div r8
 mov rcx,rax
 mov r11,rdx
 mov rax,rdx
-xor edx,edx
+cdq
 div r10
-test rdx,rdx
+cmp rdx,0
 jnz skip
 add r9,r11
 skip:
 jmp l
-done:
+ed:
 mov rax,r9
 ret
 fun endp

@@ -20,9 +20,9 @@ fun proc
 sub rsp,28h
 mov eax,ecx
 mov r9d,10
-xor r8d,r8d
+mov r8d,0
 l:
-xor edx,edx
+cdq
 div r9d
 mov r10d,edx
 imul r10d,r10d

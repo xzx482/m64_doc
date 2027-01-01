@@ -19,7 +19,7 @@ gcd proc
 mov rax,rcx
 l:
 cmp rdx,0
-je done
+je ed
 mov r8,rdx
 cdq
 div r8
