@@ -58,7 +58,7 @@ call printf
 
 | 区分点 | ① |
 | --- | --- |
-| 小写字母的个数 | `cmp s,'a'`<br>`jl lst`<br>`cmp s,'z'`<br>`jg lst |
+| 小写字母的个数 | `cmp s,'a'`<br>`jl lst`<br>`cmp s,'z'`<br>`jg lst` |
 | 字符串长度 | - |
 
 ### 描述版
