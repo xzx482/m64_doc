@@ -7,6 +7,8 @@
 ### 模板
 
 ```asm
+...
+.code
 ① proc
 ②
 l:
@@ -23,6 +25,9 @@ none:
 ④
 ret
 ① endp
+
+main proc
+...
 ```
 
 ### 简单版

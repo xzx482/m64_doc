@@ -7,14 +7,7 @@
 ### 模板
 
 ```asm
-<头>
-.data
-infmt byte '%I64d',0
-fmt byte '%I64d',0
-outfmt byte '%I64d,',0
-fo byte '%I64d ',0
-n dq 0
-
+...
 .code
 fun proc
 push rbx
@@ -51,8 +44,4 @@ main proc
 | 区分点 | ① |
 | --- | --- |
 | 逗号分隔 | outfmt |
-| 空格分隔 | fo |
-
-### 描述版
-
-①：逗号分隔填 `outfmt`，空格分隔填 `fo`
+| 空格分隔 | fmt |

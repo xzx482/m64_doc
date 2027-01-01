@@ -8,11 +8,7 @@
 
 ```asm
 <头>
-.data
-arr dq 80 Dup(0)
-Infmt byte '%I64d',0
-Outfmt byte '①平均为%I64d'',0
-
+...
 .code
 SumN②Shu proc
 mov rax,0

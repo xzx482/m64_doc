@@ -7,11 +7,7 @@
 ### 模板
 
 ```asm
-<头>
-.data
-fmt byte '%I64d',0
-n dq 0
-
+...
 .code
 fun proc
 mov r9,0

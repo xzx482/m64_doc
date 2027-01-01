@@ -7,11 +7,7 @@
 ### 代码
 
 ```asm
-<头>
-.data
-fmt byte '%I64d',0
-n dq 0
-
+...
 .code
 fun proc
 mov rax,1
@@ -23,19 +19,5 @@ ret
 fun endp
 
 main proc
-sub rsp,28h
-lea rcx,fmt
-lea rdx,n
-call scanf
-
-mov rax,n
-lea rax,[rax*2-1]
-mov rcx,rax
-call fun
-
-lea rcx,fmt
-mov rdx,rax
-call printf
-
-<尾>
+...
 ```

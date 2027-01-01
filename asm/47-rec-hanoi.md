@@ -11,6 +11,7 @@
 .data
 fmt byte '%I64d',0
 n dq 0
+
 fo byte '%I64d:%c-->%c',13,10,0
 cnt dq 1
 
@@ -60,19 +61,7 @@ hanoi endp
 
 
 main proc
-sub rsp,28h
-lea rcx,fmt
-lea rdx,n
-call scanf
-
-mov rcx,n
-mov rdx,'A'
-mov r8,'B'
-mov r9,'C'
-call hanoi
-
-<尾>
-
+...
 ```
 
 ### 注

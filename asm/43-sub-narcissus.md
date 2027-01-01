@@ -7,14 +7,7 @@
 ### 代码
 
 ```asm
-<头>
-.data
-fmt byte '%I64d',0
-fmt2 byte '%s',0
-number dq 0
-s1 byte '是水仙花数',0
-s2 byte '不是水仙花数',0
-
+...
 .code
 fun proc
 sub rsp,28h

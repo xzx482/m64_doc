@@ -7,14 +7,7 @@
 ### 模板
 
 ```asm
-<头>
-.data
-fmt byte '%s',0
-fmt1 byte '%s %s',0
-fmt2 byte '%s',0
-string1 byte 80 Dup(0)
-string2 byte 80 Dup(0)
-
+...
 .code
 str① proc
 mov r8,rcx
