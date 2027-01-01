@@ -13,22 +13,25 @@
 SumN②Shu proc
 mov rax,0
 mov r8,0
+
 lst:
 dec rdx
 jl led
 mov rbx,[rcx]
 add rcx,8
 test rbx,③
-j④ nu
+j④ lst
+
 add rax,rbx
 inc r8
-nu:
 jmp lst
+
 led:
 cmp r8,0
 je zed
 cqo
 idiv r8
+
 zed:
 ret
 SumN②Shu endp ;这里还是②

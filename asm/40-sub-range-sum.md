@@ -19,19 +19,23 @@ Sum① proc
 mov rsi,rdx
 mov r9,0
 mov ebx,②
+
 lst:
 cmp rcx,rsi
 jge led
 mov rax,rcx
 cqo
 idiv rbx
+
 cmp rdx,③
 jne nu
 add r9,rcx
 nu:
+
 inc rcx
 jmp lst
 led:
+
 mov rax,r9
 ret
 Sum① endp

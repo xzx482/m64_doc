@@ -11,6 +11,7 @@
 .code
 gcd proc
 mov rax,rcx
+
 l:
 cmp rdx,0
 je ed
@@ -19,7 +20,8 @@ cdq
 div r8
 mov rax,r8
 jmp l
-done:
+
+ed:
 ret
 gcd endp
 

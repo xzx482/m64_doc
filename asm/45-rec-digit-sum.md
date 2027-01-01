@@ -13,22 +13,25 @@ fun proc
 mov r9,0
 mov r8,10
 mov r10,②
+
 l:
 cmp rcx,0
 je ed
+
 mov rax,rcx
 cdq
 div r8
 mov rcx,rax
 mov r11,rdx
+
 mov rax,rdx
 cdq
 div r10
 cmp rdx,0
-jnz skip
+jnz l
 add r9,r11
-skip:
 jmp l
+
 ed:
 mov rax,r9
 ret

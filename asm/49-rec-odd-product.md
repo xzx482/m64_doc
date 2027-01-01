@@ -11,10 +11,12 @@
 .code
 fun proc
 mov rax,1
+
 l:
 imul rax,rcx
 sub rcx,2
 jg l
+
 ret
 fun endp
 

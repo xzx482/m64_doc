@@ -14,6 +14,7 @@ sub rsp,28h
 mov eax,ecx
 mov r9d,10
 mov r8d,0
+
 l:
 cdq
 div r9d

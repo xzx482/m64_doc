@@ -11,17 +11,19 @@
 .code
 ① proc
 ②
+
 l:
 mov al,[rcx+r8]
 cmp al,0
-jz none
+jz ned
 cmp al,dl
 jne next
 ③
 next:
 inc r8
 jmp l
-none:
+
+ned:
 ④
 ret
 ① endp

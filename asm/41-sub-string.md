@@ -11,12 +11,14 @@
 .code
 str① proc
 mov r8,rcx
+
 l0:
 mov al,[rcx]
 cmp al,0
 je l1
 inc rcx
 jmp l0
+
 l1:
 mov al,[rdx]
 cmp al,0
@@ -28,8 +30,10 @@ copy:
 mov [rcx],al
 inc rcx
 skip:
+
 inc rdx
 jmp l1
+
 led:
 mov byte ptr [rcx],0
 mov rax,r8
