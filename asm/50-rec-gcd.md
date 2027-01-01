@@ -16,19 +16,16 @@ m dq 0
 
 .code
 gcd proc
-mov r8,rcx
-mov r9,rdx
+mov rax,rcx
 l:
-cmp r9,0
+cmp rdx,0
 je done
+mov r8,rdx
+cdq
+div r8
 mov rax,r8
-mov rdx,0
-div r9
-mov r8,r9
-mov r9,rdx
 jmp l
 done:
-mov rax,r8
 ret
 gcd endp
 

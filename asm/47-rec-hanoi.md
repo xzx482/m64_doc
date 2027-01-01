@@ -22,25 +22,16 @@ push rdi
 push rbp
 sub rsp,28h
 
+cmp rcx,0
+je ed
+
 mov rbx,rcx
+dec rbx
 mov rsi,rdx
 mov rbp,r8
 mov rdi,r9
 
-cmp rbx,1
-jne rec
-
-lea rcx,fo
-mov rdx,cnt
-mov r8,rsi
-mov r9,rdi
-call printf
-inc cnt
-jmp done
-
-rec:
 mov rcx,rbx
-dec rcx
 mov rdx,rsi
 mov r8,rdi
 mov r9,rbp
@@ -54,13 +45,11 @@ call printf
 inc cnt
 
 mov rcx,rbx
-dec rcx
 mov rdx,rbp
 mov r8,rsi
 mov r9,rdi
 call hanoi
-
-done:
+ed:
 add rsp,28h
 pop rbp
 pop rdi
@@ -68,6 +57,7 @@ pop rsi
 pop rbx
 ret
 hanoi endp
+
 
 main proc
 sub rsp,28h
@@ -82,4 +72,9 @@ mov r9,'C'
 call hanoi
 
 <尾>
+
 ```
+
+### 注
+
+`hanoi` 的4个参数分别是：盘子数、起始柱、辅助柱、目标柱。

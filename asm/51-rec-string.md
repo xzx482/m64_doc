@@ -7,21 +7,11 @@
 ### 模板
 
 ```asm
-<头>
-.data
-fmt byte ⑤,0
-fmt2 byte '%I64d',0
-s byte 80 dup(0)
-x byte ?
-n dq 0
-i dq 0
-
-.code
 ① proc
 ②
 l:
 mov al,[rcx+r8]
-test al,al
+cmp al,0
 jz none
 cmp al,dl
 jne next
@@ -33,17 +23,14 @@ none:
 ④
 ret
 ① endp
-
-main proc
-...
 ```
 
 ### 简单版
 
-| 区分点 | ① | ② | ③ | ④ | ⑤ |
-| --- | --- | --- | --- | --- | --- |
-| Pos | Pos | — | `mov rax,r8`<br>`ret` | `mov rax,-1` | `'%s %c %I64d'` |
-| count | count | `xor eax,eax`<br>`xor r8d,r8d` | `inc rax` | — | `'%s %c'` |
+| 区分点 | ① | ② | ③ | ④ |
+| --- | --- | --- | --- | --- |
+| Pos | Pos | — | `mov rax,r8`<br>`ret` | `mov rax,-1` |
+| count | count | `xor eax,eax`<br>`xor r8d,r8d` | `inc rax` | — |
 
 ### 描述版
 
@@ -54,5 +41,3 @@ main proc
 ③：count 填 `inc rax`，Pos 返回 `r8`
 
 ④：count 留空，Pos 返回 -1
-
-⑤：输入格式串

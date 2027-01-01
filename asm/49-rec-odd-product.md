@@ -15,14 +15,10 @@ n dq 0
 .code
 fun proc
 mov rax,1
-mov r8,1
 l:
-cmp r8,rcx
-ja done
-imul rax,r8
-add r8,2
-jmp l
-done:
+imul rax,rcx
+sub rcx,2
+jg l
 ret
 fun endp
 

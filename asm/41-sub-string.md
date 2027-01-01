@@ -18,23 +18,30 @@ string2 byte 80 Dup(0)
 .code
 str① proc
 mov r8,rcx
-②
-l2:
+l0:
+mov al,[rcx]
+cmp al,0
+je l1
+inc rcx
+jmp l0
+l1:
 mov al,[rdx]
 cmp al,0
 je led
-③
+mov ah,al
+②
+jmp skip
 copy:
 mov [rcx],al
 inc rcx
 skip:
 inc rdx
-jmp l2
+jmp l1
 led:
 mov byte ptr [rcx],0
 mov rax,r8
 ret
-str① endp
+str① endp ;这里还是①
 
 main proc
 ...
@@ -42,19 +49,29 @@ main proc
 
 ### 简单版
 
-| 区分点 | ① | ② | ③ |
-| --- | --- | --- | --- |
-| 拷贝 非数字字符 | cpy | — | `cmp al,'0'`<br>`jb copy`<br>`cmp al,'9'`<br>`jbe skip`<br>`jmp copy` |
-| 拷贝 非字母 | cpy | — | `cmp al,'a'`<br>`jb chk1`<br>`cmp al,'z'`<br>`jbe skip`<br>`chk1:`<br>`cmp al,'A'`<br>`jb copy`<br>`cmp al,'Z'`<br>`jbe skip`<br>`jmp copy` |
-| 拷贝 字母 | cpy | — | `cmp al,'A'`<br>`jb chk1`<br>`cmp al,'Z'`<br>`jbe copy`<br>`chk1:`<br>`cmp al,'a'`<br>`jb skip`<br>`cmp al,'z'`<br>`jbe copy`<br>`jmp skip` |
-| 拷贝 字母和数字 | cpy | — | `cmp al,'A'`<br>`jb chk1`<br>`cmp al,'Z'`<br>`jbe copy`<br>`chk1:`<br>`cmp al,'a'`<br>`jb chk2`<br>`cmp al,'z'`<br>`jbe copy`<br>`chk2:`<br>`cmp al,'0'`<br>`jb skip`<br>`cmp al,'9'`<br>`jbe copy`<br>`jmp skip` |
-| 连接 小写字母 | cat | `l0:`<br>`mov al,[rcx]`<br>`cmp al,0`<br>`je l1`<br>`inc rcx`<br>`jmp l0`<br>`l1:` | `cmp al,'a'`<br>`jb skip`<br>`cmp al,'z'`<br>`jbe copy`<br>`jmp skip` |
-| 连接 字母 | cat | `l0:`<br>`mov al,[rcx]`<br>`cmp al,0`<br>`je l1`<br>`inc rcx`<br>`jmp l0`<br>`l1:` | `cmp al,'A'`<br>`jb chk1`<br>`cmp al,'Z'`<br>`jbe copy`<br>`chk1:`<br>`cmp al,'a'`<br>`jb skip`<br>`cmp al,'z'`<br>`jbe copy`<br>`jmp skip` |
+| 区分点 | ① | ② |
+| --- | --- | --- |
+| 拷贝 非数字字符 | cpy | `sub ah,'0'`<br>`cmp ah,9`<br>`ja copy` |
+| 拷贝 非字母 | cpy | `or ah,32`<br>`sub ah,'a'`<br>`cmp ah,25`<br>`ja copy` |
+| 拷贝 字母 | cpy | `or ah,32`<br>`sub ah,'a'`<br>`cmp ah,25`<br>`jbe copy` |
+| 拷贝 字母和数字 | cpy | `or ah,32`<br>`sub ah,'a'`<br>`cmp ah,25`<br>`jbe copy`<br>`mov ah,al`<br>`sub ah,'0'`<br>`cmp ah,9`<br>`jbe copy` |
+| 连接 小写字母 | cat | `sub ah,'a'`<br>`cmp ah,25`<br>`jbe copy` |
+| 连接 字母 | cat | `or ah,32`<br>`sub ah,'a'`<br>`cmp ah,25`<br>`jbe copy` |
 
 ### 描述版
 
 ①：函数名去掉 `str`
 
-②：连接时填，拷贝时留空
+②③④⑤：过滤逻辑，详见`注`和[汇编指令说明-比较和条件跳转](/appendix/instructions#比较和条件跳转)。
 
-③：按区分点选表格里的过滤代码
+
+
+
+### 注
+
+拷贝和连接共用同一段代码，连接可替代拷贝
+
+特殊的指令：
+- `or ah,32`：大写转小写
+- `sub ah,'a'`、`cmp ah,25`：判断字母
+- `sub ah,'0'`、`cmp ah,9`：判断数字。

@@ -16,14 +16,21 @@ n dq 0
 fun proc
 mov r9,0
 mov r8,10
+mov r10,②
 l:
 cmp rcx,0
 je done
 mov rax,rcx
-mov rdx,0
+xor edx,edx
 div r8
 mov rcx,rax
-①
+mov r11,rdx
+mov rax,rdx
+xor edx,edx
+div r10
+test rdx,rdx
+jnz skip
+add r9,r11
 skip:
 jmp l
 done:
@@ -37,7 +44,7 @@ main proc
 
 ### 简单版
 
-| 区分点 | ① |
+| 区分点 | ② |
 | --- | --- |
-| 各位值为偶数 | `test rdx,1`<br>`jnz skip`<br>`add r9,rdx` |
-| 能被3整除 | `mov r11,rdx`<br>`mov rax,rdx`<br>`mov rdx,0`<br>`mov r10,3`<br>`div r10`<br>`test rdx,rdx`<br>`jnz skip`<br>`add r9,r11` |
+| 各位值为偶数 | `2` |
+| 能被3整除 | `3` |

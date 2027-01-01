@@ -18,34 +18,26 @@ n dq 0
 .code
 fun proc
 push rbx
-push rsi
-sub rsp,28h
+sub rsp,20h
 
 mov rbx,rcx
 cmp rbx,10
-jb last
+jb ed
 
 mov rax,rbx
 mov rdx,0
 mov rcx,10
 div rcx
-mov rsi,rdx
+mov rbx,rdx
 mov rcx,rax
 call fun
 
-lea rcx,①
-mov rdx,rsi
-call printf
-jmp done
-
-last:
+ed:
 lea rcx,①
 mov rdx,rbx
 call printf
 
-done:
-add rsp,28h
-pop rsi
+add rsp,20h
 pop rbx
 ret
 fun endp

@@ -18,35 +18,30 @@ s2 byte '不是水仙花数',0
 .code
 fun proc
 sub rsp,28h
-mov r8,rcx
-mov esi,ecx
-mov edi,10
-xor ecx,ecx
-lst:
-cmp esi,0
-jle led
-mov eax,esi
-cdq
-idiv edi
-mov esi,eax
-mov ebx,edx
-mov eax,ebx
-imul eax,ebx
-imul eax,ebx
-add ecx,eax
-jmp lst
-led:
-cmp ecx,r8d
-jne np
-lea rcx,fmt2
-lea rdx,s1
+mov eax,ecx
+mov r9d,10
+xor r8d,r8d
+l:
+xor edx,edx
+div r9d
+mov r10d,edx
+imul r10d,r10d
+imul r10d,edx
+add r8d,r10d
+cmp eax,0
+jnz l
+
+cmp r8d,ecx
+jz it
+
+lea rcx,s2
+jmp ed
+
+it:
+lea rcx,s1
+
+ed:
 call printf
-jmp ped
-np:
-lea rcx,fmt2
-lea rdx,s2
-call printf
-ped:
 add rsp,28h
 ret
 fun endp
@@ -54,3 +49,7 @@ fun endp
 main proc
 ...
 ```
+
+### 注
+
+`ecx` 保留原数，`r8d` 累加各位立方和；`eax` 存除以 10 的商，`edx` 取当前位。循环每轮先取末位，再判断商
