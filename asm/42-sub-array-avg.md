@@ -9,7 +9,7 @@
 ```asm
 ...
 .code
-SumN②Shu proc
+SumN①Shu proc
 mov rax,0
 mov r8,0
 
@@ -18,8 +18,8 @@ dec rdx
 jl led
 mov rbx,[rcx]
 add rcx,8
-test rbx,③
-j④ lst
+test rbx,②
+j③ lst
 
 add rax,rbx
 inc r8
@@ -33,7 +33,7 @@ idiv r8
 
 zed:
 ret
-SumN②Shu endp ;这里还是②
+SumN①Shu endp ;这里还是①
 
 main proc
 ...
@@ -41,17 +41,15 @@ main proc
 
 ### 简单版
 
-| 区分点 | ① | ② | ③ | ④ |
-| --- | --- | --- | --- | --- |
-| 负整数 | `负整数的` | Fu | `rbx` | `ge` |
-| 偶数 | `偶数` | Ji | `1` | `ne` |
-| 奇数 | `奇数` | Ji | `1` | `e` |
-| 正整数 | `正整数的` | Zheng | `rbx` | `le` |
+| 区分点 | ① | ② | ③ |
+| --- | --- | --- | --- |
+| 负整数 | Fu | `rbx` | `ge` |
+| 偶数 | Ji | `1` | `ne` |
+| 奇数 | Ji | `1` | `e` |
+| 正整数 | Zheng | `rbx` | `le` |
 
 ### 描述版
 
-①：输出提示语（带引号）
+①：子程序名的一部分
 
-②：子程序名的一部分
-
-③、④：筛选条件，`test rbx,③` 后满足 ④ 时跳过该数，直接看表格可能更简单。
+②、③：筛选条件，`test rbx,②` 后满足 ③ 时跳过该数，直接看表格可能更简单。
