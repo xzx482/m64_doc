@@ -33,9 +33,9 @@ j⑥ l1
 
 | 区分点 | ① | ② | ③ | ④ | ⑤ | ⑥ |
 | --- | --- | --- | --- | --- | --- | --- |
-| 复制 | b | esi | — | inc | ecx,n | l |
-| 后移 i 位 | a | edi | `l0:`<br>`inc ecx`<br>`cmp byte ptr [esi+ecx],0`<br>`jne l0` | dec | ecx,0 | ge |
-| 删除前 i 个 | a | esi | — | inc | al,0 | ne |
+| 复制 | b | esi | — | in | ecx,n | l |
+| 后移 i 位 | a | edi | `l0:`<br>`inc ecx`<br>`cmp byte ptr [esi+ecx],0`<br>`jne l0` | de | ecx,0 | ge |
+| 删除前 i 个 | a | esi | — | in | al,0 | ne |
 
 ### 注
 

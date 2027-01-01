@@ -69,6 +69,7 @@ call printf
 | c(x/3), 2s(3x), lg(x) | `4` | `2.0` | `6.0` | `jbe` | `jb` | `fldlg2`<br>`fld x`<br>`fyl2x` | `fld x`<br>`fmul n3`<br>`fsin`<br>`fmul n2` | `fld x`<br>`fdiv n3`<br>`fcos` |
 | c4x, s(2-x)*sx, sx/c(1+x) | `2` | `-3.0` | `2.0` | `jbe` | `jb` | `fld x`<br>`fsin`<br>`fld n1`<br>`fadd x`<br>`fcos`<br>`fdiv` | `fld n2`<br>`fsub x`<br>`fsin`<br>`fld x`<br>`fsin`<br>`fmul` | `fld x`<br>`fmul n4`<br>`fcos` |
 | s(1+x), 2-x, c2x | `2` | `0.0` | `2.0` | `jb` | `jbe` | `fld x`<br>`fmul n2`<br>`fcos` | `fld n2`<br>`fsub x` | `fld n1`<br>`fadd x`<br>`fsin` |
+| s(2+x), c3x, 3*2^x | `4` | `2.0` | `4.0` | `jb` | `jb` | `fld x`<br>`fld n3`<br>`fscale` | `fld x`<br>`fmul n3`<br>`fcos` | `fld n2`<br>`fadd x`<br>`fsin` |
 | s(2+x), c4x, 3*2^x | `4` | `2.0` | `4.0` | `jb` | `jb` | `fld x`<br>`fld n3`<br>`fscale` | `fld x`<br>`fmul n4`<br>`fcos` | `fld n2`<br>`fadd x`<br>`fsin` |
 | s(x+2), c2x, 2-x | `2` | `0.0` | `2.0` | `jb` | `jbe` | `fld n2`<br>`fsub x` | `fld x`<br>`fmul n2`<br>`fcos` | `fld x`<br>`fadd n2`<br>`fsin` |
 | s3x, c(3+x), round(x) | `4` | `1.0` | `2.6` | `jb` | `jb` | `fld x`<br>`frndint` | `fld n3`<br>`fadd x`<br>`fcos` | `fld x`<br>`fmul n3`<br>`fsin` |
