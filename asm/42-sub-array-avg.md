@@ -7,7 +7,6 @@
 ### 模板
 
 ```asm
-<头>
 ...
 .code
 SumN②Shu proc

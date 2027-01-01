@@ -26,7 +26,7 @@ mov rcx,rax
 call fun
 
 ed:
-lea rcx,①
+lea rcx,outfmt
 mov rdx,rbx
 call printf
 
@@ -38,10 +38,3 @@ fun endp
 main proc
 ...
 ```
-
-### 简单版
-
-| 区分点 | ① |
-| --- | --- |
-| 逗号分隔 | outfmt |
-| 空格分隔 | fmt |

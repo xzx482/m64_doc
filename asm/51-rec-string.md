@@ -13,10 +13,10 @@
 ②
 
 l:
-mov al,[rcx+r8]
-cmp al,0
+mov bl,[rcx+r8]
+cmp bl,0
 jz ned
-cmp al,dl
+cmp bl,dl
 jne next
 ③
 next:
@@ -37,7 +37,7 @@ main proc
 | 区分点 | ① | ② | ③ | ④ |
 | --- | --- | --- | --- | --- |
 | Pos | Pos | — | `mov rax,r8`<br>`ret` | `mov rax,-1` |
-| count | count | `xor eax,eax`<br>`xor r8d,r8d` | `inc rax` | — |
+| count | count | `mov eax,0`<br>`mov r8d,0` | `inc rax` | — |
 
 ### 描述版
 
