@@ -7,10 +7,6 @@
 ### 模板
 
 ```asm
-...
-__asm
-{
-/*【*/
 lea esi,a
 lea edi,①
 add e②i,i
@@ -24,9 +20,6 @@ mov [edi+ecx],al
 ④c ecx
 cmp ⑤
 j⑥ l1
-/*】*/
-}
-...
 ```
 
 ### 简单版

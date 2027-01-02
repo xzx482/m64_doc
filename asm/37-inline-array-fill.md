@@ -7,18 +7,11 @@
 ### 模板
 
 ```asm
-...
-__asm
-{
-/*【*/
 lea edi,①
 mov ecx,n
 imul ecx,2
 ②
 rep stos③
-/*】*/
-}
-...
 ```
 
 ### 简单版

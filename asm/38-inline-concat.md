@@ -7,10 +7,6 @@
 ### 代码
 
 ```asm
-...
-__asm
-{
-/*【*/
 lea esi,a
 lea edi,c
 mov ecx,n
@@ -19,9 +15,6 @@ rep movsb
 lea esi,b
 mov ecx,m
 rep movsb
-/*】*/
-}
-...
 ```
 
 ### 注
