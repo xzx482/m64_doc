@@ -1,0 +1,91 @@
+/* ===== 阻止休眠开关（视觉对齐空白标记开关） ===== */
+.vp-wl-switch {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--vp-input-border-color, var(--vp-c-border));
+  border-radius: 11px;
+  background-color: var(--vp-input-switch-bg-color, var(--vp-c-bg-mute));
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+.vp-wl-switch:hover:not(:disabled) {
+  border-color: var(--vp-input-hover-border-color, var(--vp-c-brand-1));
+}
+.vp-wl-switch:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+.vp-wl-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.vp-wl-switch .check {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--vp-c-neutral-inverse, var(--vp-c-bg));
+  box-shadow: var(--vp-shadow-1);
+  transition: transform 0.25s;
+}
+.vp-wl-switch[aria-checked='true'] .check {
+  transform: translateX(18px);
+}
+.vp-wl-switch .icon {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  color: var(--vp-c-text-2);
+}
+.vp-wl-switch[aria-checked='true'] .icon {
+  color: var(--vp-c-brand-1);
+}
+.vp-wl-switch .icon svg {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+}
+
+/* 桌面导航栏容器；移动端隐藏（改由菜单屏呈现） */
+.vp-wl-nav {
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+}
+@media (max-width: 767px) {
+  .vp-wl-nav { display: none; }
+}
+
+/* 移动端菜单屏里的一行（对齐“外观”开关行） */
+.vp-wl-screen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  border-radius: 8px;
+  padding: 12px 14px 12px 16px;
+  background-color: var(--vp-c-bg-soft);
+}
+.vp-wl-screen-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-wl-switch,
+  .vp-wl-switch .check { transition: none; }
+}
